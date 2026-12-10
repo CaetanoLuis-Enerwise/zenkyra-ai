@@ -58,7 +58,7 @@ export function WeekTimeline() {
                       : "md:col-start-2 md:pl-10"
                   }
                 >
-                  <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand">
+                  <p className="text-xs font-semibold text-brand">
                     {s.day}
                   </p>
                   <h3 className="mt-1 text-lg font-semibold tracking-tight">{s.title}</h3>

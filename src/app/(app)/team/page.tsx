@@ -54,7 +54,7 @@ function Pill({
           : "rounded-lg border border-border bg-card px-4 py-3"
       }
     >
-      <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+      <p className="text-xs font-medium text-muted-foreground">
         {label}
       </p>
       <p className="mt-0.5 text-xl font-semibold tracking-tight">{value}</p>

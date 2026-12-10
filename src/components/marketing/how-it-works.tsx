@@ -10,7 +10,7 @@ export function HowItWorks() {
         <div className="mx-auto max-w-3xl text-center">
           <p className="marketing-eyebrow">How it works</p>
           <h2 className="marketing-headline">
-            From signed NDA to a working digital teammate — in three steps.
+            From signed NDA to a working digital teammate, in three steps.
           </h2>
         </div>
 
@@ -26,7 +26,7 @@ export function HowItWorks() {
               className="relative text-center md:text-left"
             >
               <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-border bg-card font-mono text-sm font-medium tracking-tight shadow-elev md:mx-0">
-                <span className="bg-gradient-to-br from-foreground to-muted-foreground bg-clip-text text-transparent">
+                <span className="text-foreground">
                   {s.step}
                 </span>
               </div>

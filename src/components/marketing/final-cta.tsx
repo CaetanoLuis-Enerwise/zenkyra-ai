@@ -15,8 +15,6 @@ export function FinalCTA() {
   const open = useDemoDialog((s) => s.openDialog);
   return (
     <section className="relative overflow-hidden section-marketing border-border">
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-brand/45 to-transparent" />
-      <div className="pointer-events-none absolute left-1/2 top-1/2 h-[420px] w-[680px] -translate-x-1/2 -translate-y-1/2 animate-ambient rounded-full bg-brand/18 blur-[110px]" />
 
       <div className="container relative">
         <motion.div
@@ -31,7 +29,7 @@ export function FinalCTA() {
           <div className="relative flex flex-col items-center gap-4">
             <Badge
               variant="secondary"
-              className="gap-2 border border-brand/25 bg-brand/10 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-brand"
+              className="gap-2 border border-brand/25 bg-brand/10 px-4 py-1.5 text-xs font-semibold text-brand"
             >
               <Clock className="h-3.5 w-3.5" />
               Paid technical pilot · €149 · 14 days
@@ -40,16 +38,16 @@ export function FinalCTA() {
             <p className="marketing-eyebrow mt-2">Next step</p>
 
             <h2 className="marketing-headline">
-              Hire your digital workforce — start with a paid pilot.
+              Hire your digital workforce, start with a paid pilot.
             </h2>
 
             <p className="mx-auto mt-5 max-w-xl text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg">
-              Thirty minutes — illustrative labour-arbitrage model (not a claimed ROI), security walk-through,
+              Thirty minutes, illustrative labour-arbitrage model (not a claimed ROI), security walk-through,
               and a scoped plan for a 14-day technical pilot on your own documents.
             </p>
 
             <div className="mt-10 flex flex-wrap justify-center gap-3">
-              <Button size="xl" onClick={() => open("final-cta")} className="gap-2 shadow-lg shadow-brand/20">
+              <Button size="xl" onClick={() => open("final-cta")} className="gap-2 shadow-lg">
                 <CalendarCheck className="h-4 w-4" />
                 Book Executive Demo
                 <ArrowRight className="h-4 w-4" />

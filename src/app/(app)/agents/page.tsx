@@ -5,7 +5,7 @@ import {
   Bot,
   Briefcase,
   Plus,
-  Sparkles,
+  Store,
 } from "lucide-react";
 import Link from "next/link";
 import { PageHeader } from "@/components/layout/page-header";
@@ -32,12 +32,11 @@ async function MockAgentsPage() {
       <PageHeader
         eyebrow="Your digital workforce"
         title="Agents"
-        description="Hire autonomous AI agents that perform real business work — grounded on your knowledge, acting inside your tools, audited end-to-end."
+        description="Hire autonomous AI agents that perform real business work, grounded on your knowledge, acting inside your tools, audited end-to-end."
         meta={
           <>
             <span className="inline-flex items-center gap-1.5">
               <span className="relative flex h-1.5 w-1.5">
-                <span className="absolute inset-0 animate-ping rounded-full bg-success/60" />
                 <span className="relative h-1.5 w-1.5 rounded-full bg-success" />
               </span>
               {active} of {agents.length} agents on shift
@@ -51,7 +50,7 @@ async function MockAgentsPage() {
         actions={
           <>
             <Button variant="outline" size="sm">
-              <Sparkles className="h-4 w-4" />
+              <Store className="h-4 w-4" />
               Browse marketplace
             </Button>
             <Button size="sm">
@@ -120,9 +119,8 @@ async function MockAgentsPage() {
         </Card>
 
         <Card className="relative overflow-hidden p-5">
-          <div className="pointer-events-none absolute -right-16 -top-16 h-44 w-44 rounded-full bg-brand/15 blur-3xl" />
           <div className="relative flex items-center gap-3">
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand text-white">
+            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-600 text-white">
               <Bot className="h-5 w-5" />
             </span>
             <div>
@@ -133,7 +131,7 @@ async function MockAgentsPage() {
             </div>
           </div>
           <p className="relative mt-4 text-sm text-muted-foreground">
-            Need an agent for a specific job? Procurement, partner ops, legal review — we scope a tailored, governed agent in your tenant with you.
+            Need an agent for a specific job? Procurement, partner ops, legal review, we scope a tailored, governed agent in your tenant with you.
           </p>
           <ul className="relative mt-4 space-y-2 text-sm">
             <Bullet>Trained on your private knowledge</Bullet>

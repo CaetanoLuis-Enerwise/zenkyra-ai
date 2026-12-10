@@ -54,7 +54,7 @@ export function LiveWorkspaceCard() {
         </Avatar>
         <div className="min-w-0 flex-1">
           <p className="truncate text-sm font-medium" data-testid="live-tenant-name">{name}</p>
-          <p className="truncate text-[11px] text-muted-foreground">{user?.email}</p>
+          <p className="truncate text-xs text-muted-foreground">{user?.email}</p>
         </div>
       </div>
     </div>

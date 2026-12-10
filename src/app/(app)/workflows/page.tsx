@@ -15,7 +15,6 @@ import {
   Receipt,
   Save,
   Send,
-  Sparkles,
   TrendingUp,
   UserCheck,
   Users2,
@@ -34,7 +33,7 @@ function MockWorkflowsPage() {
       <PageHeader
         eyebrow="Visual automation builder"
         title="Workflows"
-        description="Compose what happens when work arrives. Drag triggers, agents and actions — every step runs in your tenant with full audit and approvals."
+        description="Compose what happens when work arrives. Drag triggers, agents and actions, every step runs in your tenant with full audit and approvals."
         meta={
           <>
             <span>14 workflows live</span>
@@ -180,11 +179,10 @@ function MockWorkflowsPage() {
       </Card>
 
       <Card className="relative overflow-hidden p-6">
-        <div className="pointer-events-none absolute -right-20 -top-20 h-48 w-48 rounded-full bg-brand/10 blur-3xl" />
         <div className="relative flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
           <div className="flex items-center gap-4">
-            <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-brand text-white">
-              <Sparkles className="h-5 w-5" />
+            <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-600 text-white">
+              <Bot className="h-5 w-5" />
             </span>
             <div>
               <h3 className="text-lg font-semibold">Compose your own workflow</h3>

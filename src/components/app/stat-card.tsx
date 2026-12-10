@@ -6,7 +6,6 @@ import { ArrowDownRight, ArrowUpRight, Minus } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import type { Trend } from "@/lib/mock-data";
 import { cn } from "@/lib/utils";
-import { Sparkline } from "@/components/app/charts";
 import { CountUp } from "@/components/app/count-up";
 
 interface StatCardProps {
@@ -27,7 +26,6 @@ export function StatCard({
   trend = "flat",
   icon,
   hint,
-  spark,
   index = 0,
 }: StatCardProps) {
   const TrendIcon =
@@ -48,7 +46,7 @@ export function StatCard({
       <Card className="group relative overflow-hidden p-5 transition-colors hover:border-brand/30">
         <div className="flex items-start justify-between">
           <div className="space-y-1">
-            <p className="text-[11px] font-medium uppercase tracking-[0.08em] text-muted-foreground">
+            <p className="text-xs font-medium text-muted-foreground">
               {label}
             </p>
             <p className="text-3xl font-semibold tracking-tight tabular-nums">
@@ -61,12 +59,6 @@ export function StatCard({
             </span>
           )}
         </div>
-
-        {spark && spark.length > 1 && (
-          <div className="mt-3 -mx-1 h-12 opacity-90 transition-opacity group-hover:opacity-100">
-            <Sparkline data={spark} trend={trend} />
-          </div>
-        )}
 
         <div className="mt-3 flex items-center justify-between">
           {delta && (
@@ -83,7 +75,6 @@ export function StatCard({
           {hint && <span className="text-xs text-muted-foreground">{hint}</span>}
         </div>
 
-        <div className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-brand/5 blur-2xl transition-colors group-hover:bg-brand/10" />
       </Card>
     </motion.div>
   );

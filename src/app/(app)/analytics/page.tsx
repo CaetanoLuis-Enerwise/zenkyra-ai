@@ -38,7 +38,7 @@ async function MockAnalyticsPage() {
       <PageHeader
         eyebrow="ROI dashboard for executives"
         title="Analytics"
-        description="The financial impact of your digital workforce — money saved, hours reclaimed, department efficiency and per-agent performance."
+        description="The financial impact of your digital workforce, money saved, hours reclaimed, department efficiency and per-agent performance."
         meta={
           <>
             <span>Updated 2 minutes ago</span>
@@ -121,7 +121,7 @@ async function MockAnalyticsPage() {
           description="Hours saved per agent this month"
           className="xl:col-span-2"
           action={
-            <Badge variant="muted" className="text-[10px]">
+            <Badge variant="muted" className="text-xs">
               {formatNumber(
                 data.agentPerformance.reduce((acc, x) => acc + x.value, 0)
               )} hrs total
@@ -132,8 +132,7 @@ async function MockAnalyticsPage() {
         </ChartCard>
 
         <Card className="relative overflow-hidden p-5">
-          <div className="pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full bg-brand/10 blur-3xl" />
-          <p className="relative text-xs font-semibold uppercase tracking-[0.14em] text-brand">
+          <p className="relative text-xs font-semibold text-brand">
             Quarterly board summary
           </p>
           <h3 className="relative mt-2 text-lg font-semibold tracking-tight">
@@ -146,7 +145,7 @@ async function MockAnalyticsPage() {
             <SummaryRow label="Median tasks / agent / day" value="—" delta="Your tenant" />
           </ul>
           <p className="relative mt-5 text-xs text-muted-foreground">
-            Export the full pack with reproducible methodology, audit trail and per-team breakdowns — formatted for finance and the board.
+            Export the full pack with reproducible methodology, audit trail and per-team breakdowns, formatted for finance and the board.
           </p>
           <Button className="relative mt-4 w-full" variant="outline">
             <Download className="h-4 w-4" />
@@ -172,7 +171,7 @@ function SummaryRow({
       <span className="text-muted-foreground">{label}</span>
       <span className="flex items-center gap-2">
         <span className="font-semibold tabular-nums">{value}</span>
-        <Badge variant="success" className="h-5 px-1.5 text-[10px]">
+        <Badge variant="success" className="h-5 px-1.5 text-xs">
           {delta}
         </Badge>
       </span>

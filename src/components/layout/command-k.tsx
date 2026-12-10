@@ -13,7 +13,7 @@ import {
   CommandShortcut,
 } from "@/components/ui/command";
 import { mainNav, secondaryNav } from "@/lib/nav";
-import { Bot, GitBranch, Sparkles, Upload, UserPlus } from "lucide-react";
+import { Bot, GitBranch, Upload, UserPlus } from "lucide-react";
 
 interface Props {
   open: boolean;
@@ -54,19 +54,19 @@ export function CommandK({ open, onOpenChange }: Props) {
         <CommandSeparator />
         <CommandGroup heading="Suggested briefings">
           <CommandItem onSelect={() => go("/analytics")}>
-            <Sparkles />
+            <Bot />
             Brief me on this week's pipeline
           </CommandItem>
           <CommandItem onSelect={() => go("/agents")}>
-            <Sparkles />
+            <Bot />
             Show top-performing agents
           </CommandItem>
           <CommandItem onSelect={() => go("/analytics")}>
-            <Sparkles />
+            <Bot />
             Why did refund tickets spike?
           </CommandItem>
           <CommandItem onSelect={() => go("/analytics")}>
-            <Sparkles />
+            <Bot />
             Summarize Q2 vendor invoices
           </CommandItem>
         </CommandGroup>

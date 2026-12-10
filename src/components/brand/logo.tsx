@@ -14,9 +14,7 @@ export function Logo({ className, withWordmark = true, size = 28 }: LogoProps) {
         style={{
           width: size,
           height: size,
-          background:
-            "linear-gradient(135deg, #6F94FF 0%, #4F7DFF 60%, #2F5FE6 100%)",
-          boxShadow: "0 4px 16px -4px rgba(79,125,255,0.6)",
+          background: "#2F5FE6",
         }}
         aria-hidden
       >
@@ -44,8 +42,8 @@ export function Logo({ className, withWordmark = true, size = 28 }: LogoProps) {
         </svg>
       </span>
       {withWordmark && (
-        <span className="text-[15px] font-semibold tracking-tight">
-          Zenkyra<span className="text-brand"> AI</span>
+        <span className="whitespace-nowrap text-base font-semibold">
+          Zenkyra<span className="text-brand-600 dark:text-brand-400"> AI</span>
         </span>
       )}
     </div>

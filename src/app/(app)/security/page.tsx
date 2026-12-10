@@ -96,7 +96,6 @@ async function MockSecurityPage() {
 
       <Card className="relative overflow-hidden p-6">
         <div className="pointer-events-none absolute inset-0 bg-grid opacity-30 mask-fade-b" />
-        <div className="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-brand/10 blur-3xl" />
         <div className="relative grid grid-cols-1 gap-6 md:grid-cols-[1fr_auto] md:items-end">
           <div>
             <Badge variant="muted">Honest status · early-stage product</Badge>
@@ -144,7 +143,7 @@ async function MockSecurityPage() {
               Recent audit events
             </h3>
             <p className="text-sm text-muted-foreground">
-              Sample events on demo data — not a live log.
+              Sample events on demo data, not a live log.
             </p>
           </div>
           <Button variant="outline" size="sm">

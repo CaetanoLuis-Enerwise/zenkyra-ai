@@ -40,7 +40,7 @@ const ITEMS: Item[] = [
   {
     id: "agent",
     title: "Activate your first agent",
-    description: "Sales, Support, Ops, Finance — pick one to start.",
+    description: "Sales, Support, Ops, Finance, pick one to start.",
     href: "/agents",
     icon: <Bot className="h-4 w-4" />,
     defaultDone: true,
@@ -113,7 +113,7 @@ export function OnboardingChecklist() {
           <div className="relative flex flex-col gap-4 p-5 md:flex-row md:items-start md:justify-between md:gap-8">
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-2">
-                <span className="text-xs font-semibold uppercase tracking-[0.18em] text-brand">
+                <span className="text-xs font-semibold text-brand">
                   Get started
                 </span>
                 <span className="text-xs text-muted-foreground">·</span>
@@ -151,7 +151,7 @@ export function OnboardingChecklist() {
                     onClick={() => toggle(item.id)}
                     aria-label={isDone ? "Mark as not done" : "Mark as done"}
                     className={cn(
-                      "mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border transition-all",
+                      "mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border transition-colors",
                       isDone
                         ? "border-success bg-success text-white"
                         : "border-border hover:border-brand/40"

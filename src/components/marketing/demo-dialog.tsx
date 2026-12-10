@@ -52,7 +52,7 @@ const COPY: Record<LeadKind, { title: string; description: string; submit: strin
   demo: {
     title: "Book your Executive Demo",
     description:
-      "30 minutes. See a Zenkyra workspace on demo data, with an illustrative labour-arbitrage model — not a claimed ROI.",
+      "30 minutes. See a Zenkyra workspace on demo data, with an illustrative labour-arbitrage model, not a claimed ROI.",
     submit: "Request demo",
   },
   pilot: {
@@ -97,7 +97,7 @@ export function DemoDialog() {
     const message = composeMessage(form);
 
     if (CHANNEL === "mailto") {
-      const subject = `${kind === "pilot" ? "€149 pilot request" : "Executive demo request"} — ${form.company}`;
+      const subject = `${kind === "pilot" ? "€149 pilot request" : "Executive demo request"} · ${form.company}`;
       const body = [
         `Name: ${form.name}`,
         `Email: ${form.email}`,
@@ -251,7 +251,7 @@ export function DemoDialog() {
             {status.state === "mailto" && (
               <p role="status" className="mt-4 flex items-start gap-2 text-sm">
                 <Mail className="mt-0.5 h-4 w-4 shrink-0" />
-                Your email app opened with the request filled in. Send it to reach us — nothing
+                Your email app opened with the request filled in. Send it to reach us, nothing
                 has been sent yet. If no app opened, write to {SALES_EMAIL}.
               </p>
             )}
@@ -291,7 +291,7 @@ export function DemoDialog() {
           </form>
 
           <aside className="border-t border-border bg-secondary/40 p-6 md:border-l md:border-t-0">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-brand">
+            <p className="text-xs font-semibold text-brand">
               What to expect
             </p>
             <ul className="mt-3 space-y-3 text-sm">

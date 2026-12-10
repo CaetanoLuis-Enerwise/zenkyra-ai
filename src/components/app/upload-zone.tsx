@@ -56,7 +56,7 @@ export function UploadZone({ onFiles }: UploadZoneProps) {
         </span>
         <h3 className="text-base font-semibold">Drop your files to ingest</h3>
         <p className="mt-1 max-w-md text-sm text-muted-foreground">
-          We automatically chunk, embed and index. Supports PDF, TXT, MD and CSV — up to 25MB per file.
+          We automatically chunk, embed and index. Supports PDF, TXT, MD and CSV, up to 25MB per file.
         </p>
         <Button
           type="button"
@@ -72,7 +72,7 @@ export function UploadZone({ onFiles }: UploadZoneProps) {
 
       {recent.length > 0 && (
         <div className="rounded-xl border border-border bg-card/60 p-3">
-          <p className="px-1 pb-2 text-xs font-medium uppercase tracking-wide text-muted-foreground">
+          <p className="px-1 pb-2 text-xs font-medium text-muted-foreground">
             Just added
           </p>
           <ul className="space-y-1">

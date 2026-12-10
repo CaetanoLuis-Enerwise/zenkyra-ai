@@ -25,36 +25,36 @@ const team = [
     name: "Support Agent",
     tagline: "Summarises ticket text. Does not update a helpdesk.",
     metric: "In the API",
-    accent: "border-emerald-500/30 ring-emerald-500/20",
-    glow: "from-emerald-500/30",
-    chip: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400",
+    accent: "border-brand/30 ring-brand/20",
+    glow: "from-brand/30",
+    chip: "bg-brand/10 text-brand-600 dark:text-brand-400",
   },
   {
     icon: Settings2,
     name: "Ops Agent",
     tagline: "Drafts a checklist for an internal request.",
     metric: "In the API",
-    accent: "border-amber-500/30 ring-amber-500/20",
-    glow: "from-amber-500/30",
-    chip: "bg-amber-500/10 text-amber-600 dark:text-amber-400",
+    accent: "border-brand/30 ring-brand/20",
+    glow: "from-brand/30",
+    chip: "bg-brand/10 text-brand-600 dark:text-brand-400",
   },
   {
     icon: CircleDollarSign,
     name: "Finance Agent",
     tagline: "Not a separate runner. Invoice processing is not shipped.",
     metric: "Roadmap",
-    accent: "border-violet-500/30 ring-violet-500/20",
-    glow: "from-violet-500/30",
-    chip: "bg-violet-500/10 text-violet-600 dark:text-violet-400",
+    accent: "border-brand/30 ring-brand/20",
+    glow: "from-brand/30",
+    chip: "bg-brand/10 text-brand-600 dark:text-brand-400",
   },
   {
     icon: BarChart3,
     name: "Executive Analyst",
     tagline: "Not in the API.",
     metric: "Roadmap",
-    accent: "border-rose-500/30 ring-rose-500/20",
-    glow: "from-rose-500/30",
-    chip: "bg-rose-500/10 text-rose-600 dark:text-rose-400",
+    accent: "border-brand/30 ring-brand/20",
+    glow: "from-brand/30",
+    chip: "bg-brand/10 text-brand-600 dark:text-brand-400",
   },
 ];
 
@@ -83,12 +83,6 @@ export function AgentsShowcase() {
                 i === 4 && "lg:col-span-1"
               )}
             >
-              <div
-                className={cn(
-                  "pointer-events-none absolute -right-20 -top-20 h-48 w-48 rounded-full bg-gradient-to-br to-transparent blur-2xl opacity-70 transition-opacity group-hover:opacity-100",
-                  m.glow
-                )}
-              />
               <div className="relative flex items-center gap-3">
                 <span
                   className={cn(
@@ -99,7 +93,7 @@ export function AgentsShowcase() {
                   <m.icon className="h-5 w-5" />
                 </span>
                 <div>
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+                  <p className="text-xs font-semibold text-muted-foreground">
                     Agent
                   </p>
                   <h3 className="text-lg font-semibold tracking-tight">{m.name}</h3>
@@ -111,7 +105,7 @@ export function AgentsShowcase() {
               </p>
 
               <div className="relative mt-6 flex items-center justify-between border-t border-border pt-4">
-                <Badge variant="muted" className="text-[10px]">
+                <Badge variant="muted" className="text-xs">
                                     {m.metric}
                 </Badge>
                 <span className="inline-flex items-center gap-1 text-xs text-brand opacity-0 transition-opacity group-hover:opacity-100">
@@ -124,14 +118,14 @@ export function AgentsShowcase() {
 
           <Card className="group relative flex flex-col items-start justify-between p-6 transition hover:border-brand/40">
             <div>
-              <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+              <p className="text-xs font-semibold text-muted-foreground">
                 Custom agent
               </p>
               <h3 className="mt-1 text-lg font-semibold tracking-tight">
                 Need a different role?
               </h3>
               <p className="mt-2 text-sm text-muted-foreground">
-                Procurement, partner ops, legal review, recruiting — we scope a tailored agent with you during the pilot.
+                Procurement, partner ops, legal review, recruiting, we scope a tailored agent with you during the pilot.
               </p>
             </div>
             <span className="mt-6 inline-flex items-center gap-1 text-sm font-medium text-brand">

@@ -83,7 +83,7 @@ export function TeamTable({ members }: Props) {
       </div>
       <div className="overflow-x-auto">
         <table className="w-full text-sm">
-          <thead className="bg-secondary/40 text-xs uppercase tracking-wide text-muted-foreground">
+          <thead className="bg-secondary/40 text-xs text-muted-foreground">
             <tr>
               <th className="px-4 py-2.5 text-left font-medium">Name</th>
               <th className="px-4 py-2.5 text-left font-medium">Role</th>
@@ -147,7 +147,7 @@ function MemberRow({ m }: { m: TeamMember }) {
           )}
         >
           {m.lastActive === "Active now" && (
-            <span className="h-1.5 w-1.5 rounded-full bg-success animate-pulse-slow" />
+            <span className="h-1.5 w-1.5 rounded-full bg-success" />
           )}
           {m.lastActive}
         </span>
@@ -155,7 +155,7 @@ function MemberRow({ m }: { m: TeamMember }) {
       <td className="px-4 py-3">
         <div className="flex flex-wrap gap-1">
           {m.permissions.slice(0, 3).map((p) => (
-            <Badge key={p} variant="secondary" className="text-[10px]">
+            <Badge key={p} variant="secondary" className="text-xs">
               {p}
             </Badge>
           ))}

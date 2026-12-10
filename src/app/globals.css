@@ -184,7 +184,7 @@
     @apply mx-auto mt-5 max-w-2xl text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg;
   }
   .marketing-eyebrow {
-    @apply text-[11px] font-semibold uppercase tracking-[0.22em] text-brand;
+    @apply text-xs font-medium text-brand-400;
   }
 }
 
@@ -206,14 +206,12 @@
   border-radius: 999px;
   background: hsl(var(--primary));
   border: 2px solid hsl(var(--background));
-  box-shadow:
-    0 0 0 1px hsl(var(--primary) / 0.3),
-    0 1px 6px hsl(var(--primary) / 0.35);
+  box-shadow: 0 0 0 1px hsl(var(--primary) / 0.3);
   cursor: grab;
   transition: transform 0.15s ease;
 }
 .zenkyra-range::-webkit-slider-thumb:hover {
-  transform: scale(1.1);
+  transform: none;
 }
 .zenkyra-range::-moz-range-thumb {
   width: 20px;
@@ -221,8 +219,6 @@
   border-radius: 999px;
   background: hsl(var(--primary));
   border: 2px solid hsl(var(--background));
-  box-shadow:
-    0 0 0 1px hsl(var(--primary) / 0.3),
-    0 1px 6px hsl(var(--primary) / 0.35);
+  box-shadow: 0 0 0 1px hsl(var(--primary) / 0.3);
   cursor: grab;
 }

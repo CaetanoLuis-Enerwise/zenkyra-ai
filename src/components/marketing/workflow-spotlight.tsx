@@ -17,28 +17,28 @@ const flows = [
     title: "Revenue acceleration",
     chain: ["Inbound lead", "Sales Agent", "Draft for review"],
     accent: "from-brand/25 via-brand/5 to-transparent",
-    ring: "hover:border-brand/35 hover:shadow-brand/10",
+    ring: "hover:border-brand/35",
   },
   {
     icon: CircleDollarSign,
     title: "Finance velocity",
     chain: ["Invoice upload", "Finance Agent", "Roadmap"],
-    accent: "from-violet-500/25 via-violet-500/5 to-transparent",
-    ring: "hover:border-violet-500/35 hover:shadow-violet-500/10",
+    accent: "from-brand/25 via-brand/5 to-transparent",
+    ring: "hover:border-brand/35",
   },
   {
     icon: Headphones,
     title: "Customer experience",
     chain: ["Ticket text", "Support Agent", "Summary for review"],
-    accent: "from-emerald-500/25 via-emerald-500/5 to-transparent",
-    ring: "hover:border-emerald-500/35 hover:shadow-emerald-500/10",
+    accent: "from-brand/25 via-brand/5 to-transparent",
+    ring: "hover:border-brand/35",
   },
   {
     icon: Settings2,
     title: "Operations backbone",
     chain: ["Internal request", "Ops Agent", "Checklist draft"],
-    accent: "from-amber-500/25 via-amber-500/5 to-transparent",
-    ring: "hover:border-amber-500/35 hover:shadow-amber-500/10",
+    accent: "from-brand/25 via-brand/5 to-transparent",
+    ring: "hover:border-brand/35",
   },
 ];
 
@@ -74,22 +74,16 @@ export function WorkflowSpotlight() {
             >
               <Card
                 className={cn(
-                  "group relative h-full overflow-hidden border bg-card/80 p-5 shadow-sm ring-1 ring-transparent transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md",
+                  "group relative h-full overflow-hidden border bg-card/80 p-5 shadow-sm ring-1 ring-transparent transition-colors duration-300 hover:-translate-y-0.5 hover:shadow-md",
                   f.ring
                 )}
               >
-                <div
-                  className={cn(
-                    "pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full bg-gradient-to-br opacity-70 blur-2xl transition-opacity group-hover:opacity-100",
-                    f.accent
-                  )}
-                />
                 <div className="relative flex items-start gap-3">
                   <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand/10 text-brand">
                     <f.icon className="h-5 w-5" />
                   </span>
                   <div className="min-w-0">
-                    <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+                    <p className="text-xs font-semibold text-muted-foreground">
                       Use case
                     </p>
                     <h3 className="mt-1 text-base font-semibold tracking-tight">
@@ -97,7 +91,7 @@ export function WorkflowSpotlight() {
                     </h3>
                   </div>
                 </div>
-                <div className="relative mt-5 flex flex-wrap items-center gap-1.5 text-[11px] text-muted-foreground">
+                <div className="relative mt-5 flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground">
                   {f.chain.map((step, j) => (
                     <span key={step} className="flex items-center gap-1.5">
                       {j > 0 && (

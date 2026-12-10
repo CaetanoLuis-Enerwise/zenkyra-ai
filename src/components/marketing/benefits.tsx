@@ -22,7 +22,7 @@ const benefits = [
     icon: TrendingUp,
     title: "Outcomes the CFO can defend",
     description:
-      "No published savings figure. During the pilot we agree what to measure, and you judge the result on your own data — not a press number.",
+      "No published savings figure. During the pilot we agree what to measure, and you judge the result on your own data, not a press number.",
     metric: "€149",
     metricLabel: "pilot price, by invoice",
   },
@@ -62,7 +62,7 @@ export function Benefits() {
                 <p className="text-2xl font-semibold tracking-tight tabular-nums">
                   {b.metric}
                 </p>
-                <p className="text-[11px] uppercase tracking-[0.08em] text-muted-foreground">
+                <p className="text-xs text-muted-foreground">
                   {b.metricLabel}
                 </p>
               </div>

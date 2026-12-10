@@ -1,5 +1,4 @@
 import { Hero } from "@/components/marketing/hero";
-import { Logos } from "@/components/marketing/logos";
 import { OutcomeStrip } from "@/components/marketing/outcome-strip";
 import { WorkflowSpotlight } from "@/components/marketing/workflow-spotlight";
 import { AgentsShowcase } from "@/components/marketing/agents-showcase";
@@ -18,7 +17,6 @@ export default function HomePage() {
   return (
     <>
       <Hero />
-      <Logos />
       <OutcomeStrip />
       <WorkflowSpotlight />
       <AgentsShowcase />

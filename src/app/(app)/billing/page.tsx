@@ -22,7 +22,7 @@ function MockBillingPage() {
       />
 
       <Card className="p-6">
-        <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+        <p className="text-xs font-semibold text-muted-foreground">
           Sample plan label
         </p>
         <h2 className="mt-1 flex items-center gap-2 text-2xl font-semibold tracking-tight">

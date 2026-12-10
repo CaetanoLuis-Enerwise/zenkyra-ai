@@ -1,6 +1,6 @@
 import { LiveKnowledge } from "@/components/live/live-knowledge";
 import { LIVE_MODE } from "@/lib/config";
-import { Bot, RefreshCw, Sparkles } from "lucide-react";
+import { Bot, RefreshCw } from "lucide-react";
 import { PageHeader } from "@/components/layout/page-header";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -29,7 +29,7 @@ async function MockKnowledgePage() {
         actions={
           <>
             <Button variant="outline" size="sm">
-              <Sparkles className="h-4 w-4" />
+              <Bot className="h-4 w-4" />
               Sync sources
             </Button>
             <Button size="sm">
@@ -41,7 +41,6 @@ async function MockKnowledgePage() {
       />
 
       <Card className="relative overflow-hidden p-5">
-        <div className="pointer-events-none absolute -right-20 -top-20 h-44 w-44 rounded-full bg-brand/10 blur-3xl" />
         <div className="relative flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex items-center gap-4">
             <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand/10 text-brand">
@@ -52,7 +51,7 @@ async function MockKnowledgePage() {
                 {agents.length} agents are reading from this hub
               </h3>
               <p className="text-sm text-muted-foreground">
-                Re-train any agent on a subset of documents — or all of them at once.
+                Re-train any agent on a subset of documents, or all of them at once.
               </p>
             </div>
           </div>
