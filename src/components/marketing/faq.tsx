@@ -22,7 +22,7 @@ export function Faq() {
               Everything Security &amp; Procurement asks first.
             </h2>
             <p className="mt-6 text-base leading-relaxed text-muted-foreground sm:text-[15px]">
-              If a question is missing, ask it on your demo — we'll send a written
+              If a question is missing, ask it on your demo, we'll send a written
               answer the same day.
             </p>
 

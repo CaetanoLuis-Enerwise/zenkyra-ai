@@ -22,7 +22,7 @@ export function MobileSidebar({ open, onOpenChange }: Props) {
           <Logo />
         </div>
         <nav className="mt-6 px-3">
-          <p className="px-2.5 pb-2 text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">
+          <p className="px-2.5 pb-2 text-xs font-semibold text-muted-foreground">
             Platform
           </p>
           <ul className="space-y-0.5">
@@ -46,7 +46,7 @@ export function MobileSidebar({ open, onOpenChange }: Props) {
               );
             })}
           </ul>
-          <p className="mt-6 px-2.5 pb-2 text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">
+          <p className="mt-6 px-2.5 pb-2 text-xs font-semibold text-muted-foreground">
             Workspace
           </p>
           <ul className="space-y-0.5">

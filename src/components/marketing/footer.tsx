@@ -43,7 +43,7 @@ export function Footer() {
           <div className="col-span-2">
             <Logo />
             <p className="mt-4 max-w-sm text-sm text-muted-foreground">
-              Digital workforce for modern companies. Hire autonomous AI agents that perform real business work — privately, in your tenant.
+              Digital workforce for modern companies. Hire autonomous AI agents that perform real business work, privately, in your tenant.
             </p>
             <div className="mt-5 flex flex-col gap-2 text-xs text-muted-foreground">
               <span className="inline-flex items-center gap-2">
@@ -61,7 +61,7 @@ export function Footer() {
           </div>
           {cols.filter((c) => c.links.length > 0).map((c) => (
             <div key={c.title}>
-              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+              <p className="text-xs font-semibold text-muted-foreground">
                 {c.title}
               </p>
               <ul className="mt-4 space-y-2 text-sm">
@@ -85,7 +85,7 @@ export function Footer() {
             {compliance.map((c) => (
               <span
                 key={c}
-                className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-2.5 py-1 text-[11px] font-medium"
+                className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-2.5 py-1 text-xs font-medium"
               >
                 <ShieldCheck className="h-3 w-3 text-success" />
                 {c}

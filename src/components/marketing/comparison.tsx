@@ -62,7 +62,7 @@ export function Comparison() {
       <div className="container">
         <div className="mx-auto max-w-3xl text-center">
           <p className="marketing-eyebrow">What is built today</p>
-          <h2 className="marketing-headline">Shipped vs roadmap — no surprises.</h2>
+          <h2 className="marketing-headline">Shipped vs roadmap, no surprises.</h2>
           <p className="marketing-sub">
             A plain list of what exists in the product code today and what is still planned.
           </p>
@@ -91,7 +91,7 @@ export function Comparison() {
             </div>
           ))}
         </div>
-        <p className="mt-3 text-center text-[11px] text-muted-foreground">
+        <p className="mt-3 text-center text-xs text-muted-foreground">
           &quot;Shipped&quot; means implemented in our code, not independently audited. No SOC 2 yet.
         </p>
       </div>

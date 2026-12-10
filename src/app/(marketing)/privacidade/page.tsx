@@ -14,7 +14,7 @@ export default function PrivacyPage() {
   return (
     <article className="border-b border-border">
       <div className="container max-w-3xl py-16 sm:py-20">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-brand">
+        <p className="text-xs font-semibold text-brand">
           Privacidade
         </p>
         <h1 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">
@@ -81,7 +81,7 @@ function Row({
 }) {
   return (
     <div>
-      <dt className="text-xs font-medium uppercase tracking-wide text-muted-foreground">{label}</dt>
+      <dt className="text-xs font-medium text-muted-foreground">{label}</dt>
       <dd className={field.placeholder ? "mt-1 font-medium" : "mt-1"}>{field.value}</dd>
     </div>
   );

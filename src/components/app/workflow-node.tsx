@@ -64,7 +64,6 @@ export function WorkflowNode({
           aria-hidden
           className="absolute -right-1.5 -top-1.5 flex h-3 w-3 items-center justify-center"
         >
-          <span className="absolute inset-0 animate-ping rounded-full bg-brand/40" />
           <span className="relative h-2 w-2 rounded-full bg-brand" />
         </span>
       )}

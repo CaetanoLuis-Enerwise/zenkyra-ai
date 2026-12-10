@@ -9,12 +9,10 @@ import {
   Pause,
   Play,
   Settings2,
-  Sparkles,
 } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Sparkline } from "@/components/app/charts";
 import { CountUp } from "@/components/app/count-up";
 import { cn, formatNumber } from "@/lib/utils";
 import type { Agent } from "@/lib/mock-data";
@@ -31,28 +29,28 @@ const accents: Record<
     bar: "bg-brand",
   },
   emerald: {
-    ring: "ring-emerald-500/30",
-    chip: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400",
-    glow: "from-emerald-500/20",
-    bar: "bg-emerald-500",
+    ring: "ring-brand/30",
+    chip: "bg-brand/10 text-brand-600 dark:text-brand-400",
+    glow: "from-brand/20",
+    bar: "bg-brand",
   },
   amber: {
-    ring: "ring-amber-500/30",
-    chip: "bg-amber-500/10 text-amber-600 dark:text-amber-400",
-    glow: "from-amber-500/20",
-    bar: "bg-amber-500",
+    ring: "ring-brand/30",
+    chip: "bg-brand/10 text-brand-600 dark:text-brand-400",
+    glow: "from-brand/20",
+    bar: "bg-brand",
   },
   violet: {
-    ring: "ring-violet-500/30",
-    chip: "bg-violet-500/10 text-violet-600 dark:text-violet-400",
-    glow: "from-violet-500/20",
-    bar: "bg-violet-500",
+    ring: "ring-brand/30",
+    chip: "bg-brand/10 text-brand-600 dark:text-brand-400",
+    glow: "from-brand/20",
+    bar: "bg-brand",
   },
   rose: {
-    ring: "ring-rose-500/30",
-    chip: "bg-rose-500/10 text-rose-600 dark:text-rose-400",
-    glow: "from-rose-500/20",
-    bar: "bg-rose-500",
+    ring: "ring-brand/30",
+    chip: "bg-brand/10 text-brand-600 dark:text-brand-400",
+    glow: "from-brand/20",
+    bar: "bg-brand",
   },
 };
 
@@ -92,15 +90,9 @@ export function AgentCard({ agent, index = 0 }: Props) {
           status === "active" && a.ring
         )}
       >
-        <div
-          className={cn(
-            "pointer-events-none absolute -right-20 -top-20 h-48 w-48 rounded-full bg-gradient-to-br to-transparent blur-2xl opacity-70 transition-opacity group-hover:opacity-100",
-            a.glow
-          )}
-        />
 
         <div className="relative flex items-start justify-between gap-3 p-5">
-          <div className="flex items-center gap-3">
+          <div className="flex min-w-0 flex-1 items-center gap-3">
             <span
               className={cn(
                 "flex h-11 w-11 items-center justify-center rounded-xl border border-border/60 backdrop-blur-sm",
@@ -116,7 +108,9 @@ export function AgentCard({ agent, index = 0 }: Props) {
               </p>
             </div>
           </div>
-          <StatusPill status={status} />
+          <div className="shrink-0">
+            <StatusPill status={status} />
+          </div>
         </div>
 
         <div className="relative grid grid-cols-3 gap-px border-y border-border bg-border/50">
@@ -138,19 +132,16 @@ export function AgentCard({ agent, index = 0 }: Props) {
         </div>
 
         <div className="relative flex flex-col gap-4 p-5">
-          <div className="-mx-1 h-12">
-            <Sparkline data={agent.spark} trend="up" />
-          </div>
 
           <div>
-            <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+            <p className="text-xs font-semibold text-muted-foreground">
               Capabilities
             </p>
             <ul className="mt-2 flex flex-wrap gap-1.5">
               {agent.capabilities.slice(0, 3).map((c) => (
                 <li
                   key={c}
-                  className="inline-flex items-center gap-1 rounded-md border border-border/60 bg-card/60 px-2 py-0.5 text-[11px] text-muted-foreground"
+                  className="inline-flex items-center gap-1 rounded-md border border-border/60 bg-card/60 px-2 py-0.5 text-xs text-muted-foreground"
                 >
                   <CheckCircle2 className="h-3 w-3 text-success" />
                   {c}
@@ -178,7 +169,7 @@ export function AgentCard({ agent, index = 0 }: Props) {
               </>
             ) : status === "training" ? (
               <>
-                <Sparkles className="h-4 w-4" />
+                <Play className="h-4 w-4" />
                 Activate
                 <ArrowRight className="h-4 w-4 transition-transform group-hover/btn:translate-x-0.5" />
               </>
@@ -207,12 +198,12 @@ function Metric({
 }) {
   return (
     <div className="bg-card p-4">
-      <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+      <p className="text-xs font-semibold text-muted-foreground">
         {label}
       </p>
       <p className="mt-1 text-xl font-semibold tabular-nums">{value}</p>
       {sublabel && (
-        <p className="mt-0.5 text-[11px] text-muted-foreground">{sublabel}</p>
+        <p className="mt-0.5 text-xs text-muted-foreground">{sublabel}</p>
       )}
     </div>
   );
@@ -222,14 +213,14 @@ function StatusPill({ status }: { status: Agent["status"] }) {
   if (status === "active")
     return (
       <Badge variant="success" className="shrink-0">
-        <span className="mr-0.5 inline-block h-1.5 w-1.5 rounded-full bg-success animate-pulse-slow" />
+        <span className="mr-0.5 inline-block h-1.5 w-1.5 rounded-full bg-success" />
         Active
       </Badge>
     );
   if (status === "training")
     return (
       <Badge variant="warning" className="shrink-0">
-        <span className="mr-0.5 inline-block h-1.5 w-1.5 rounded-full bg-warning animate-pulse-slow" />
+        <span className="mr-0.5 inline-block h-1.5 w-1.5 rounded-full bg-warning" />
         Training
       </Badge>
     );

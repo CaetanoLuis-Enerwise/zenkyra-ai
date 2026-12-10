@@ -13,7 +13,7 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   title: {
-    default: "Zenkyra AI — Private intelligence for modern enterprises",
+    default: "Zenkyra AI · Private intelligence for modern enterprises",
     template: "%s · Zenkyra AI",
   },
   description:

@@ -105,15 +105,14 @@ async function MockOverviewPage() {
         </Card>
 
         <Card className="relative overflow-hidden p-5">
-          <div className="pointer-events-none absolute -right-16 -top-16 h-44 w-44 rounded-full bg-brand/15 blur-3xl" />
-          <p className="relative text-xs font-semibold uppercase tracking-[0.14em] text-brand">
+          <p className="relative text-xs font-semibold text-brand">
             Workforce outcomes
           </p>
           <p className="relative mt-2 text-3xl font-semibold tracking-tight">
             Not live yet
           </p>
           <p className="relative text-xs text-muted-foreground">
-            Estimated savings appear after agents run in your tenant. This overview is a product preview — not a customer ledger.
+            Estimated savings appear after agents run in your tenant. This overview is a product preview, not a customer ledger.
           </p>
           <Button variant="outline" size="sm" className="relative mt-5 w-full" asChild>
             <Link href="/analytics">
@@ -126,8 +125,8 @@ async function MockOverviewPage() {
 
       <section className="grid grid-cols-1 gap-4 xl:grid-cols-3">
         <ChartCard
-          title="Workforce activity — last 30 days"
-          description="Sample preview series — not live tenant traffic"
+          title="Workforce activity, last 30 days"
+          description="Sample preview series, not live tenant traffic"
           className="xl:col-span-2"
           action={
             <div className="flex items-center gap-3 text-xs text-muted-foreground">
@@ -143,7 +142,7 @@ async function MockOverviewPage() {
           <UsageAreaChart data={data.usage} />
         </ChartCard>
 
-        <ChartCard title="Department adoption" description="Preview layout — not a live tenant">
+        <ChartCard title="Department adoption" description="Preview layout, not a live tenant">
           <AdoptionBarChart data={data.adoption} />
         </ChartCard>
       </section>
@@ -154,7 +153,7 @@ async function MockOverviewPage() {
             <div>
               <h3 className="text-base font-semibold">Sample agent activity</h3>
               <p className="text-sm text-muted-foreground">
-                Illustrative feed so you can see the product — not a live tenant
+                Illustrative feed so you can see the product, not a live tenant
               </p>
             </div>
             <Button variant="ghost" size="sm" className="text-muted-foreground">
@@ -166,7 +165,7 @@ async function MockOverviewPage() {
             {data.activity.map((item) => (
               <li key={item.id} className="flex items-start gap-3 py-3">
                 <Avatar className="h-8 w-8">
-                  <AvatarFallback className="bg-brand/15 text-brand text-[11px]">
+                  <AvatarFallback className="bg-brand/15 text-brand text-xs">
                     {initials(item.agent)}
                   </AvatarFallback>
                 </Avatar>
@@ -174,7 +173,7 @@ async function MockOverviewPage() {
                   <div className="flex items-center justify-between gap-3">
                     <div className="flex min-w-0 items-center gap-2">
                       <p className="truncate text-sm font-medium">{item.title}</p>
-                      <Badge variant="muted" className="hidden text-[10px] sm:inline-flex">
+                      <Badge variant="muted" className="hidden text-xs sm:inline-flex">
                         {item.agent}
                       </Badge>
                     </div>
@@ -202,7 +201,7 @@ async function MockOverviewPage() {
           </div>
 
           <div className="mt-5 rounded-lg border border-border bg-secondary/40 p-4">
-            <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+            <p className="text-xs font-medium text-muted-foreground">
               This month
             </p>
             <p className="mt-1 text-2xl font-semibold tracking-tight">
@@ -222,7 +221,6 @@ function Hero() {
   return (
     <div className="relative overflow-hidden rounded-2xl border border-border bg-gradient-to-br from-brand/10 via-background to-background p-6 sm:p-8">
       <div className="pointer-events-none absolute inset-0 bg-grid opacity-30 mask-fade-b" />
-      <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-brand/20 blur-3xl" />
       <div className="relative flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
         <div className="space-y-2">
           <Badge variant="default" className="rounded-md px-2 py-0.5">
@@ -232,7 +230,7 @@ function Hero() {
             Your digital workforce starts here.
           </h1>
           <p className="max-w-xl text-sm text-muted-foreground md:text-base">
-            Explore the product surface with sample agents and workflows. Savings, ROI and euro totals are not live tenant figures — they appear after agents run in your workspace.
+            Explore the product surface with sample agents and workflows. Savings, ROI and euro totals are not live tenant figures, they appear after agents run in your workspace.
           </p>
         </div>
         <div className="flex items-center gap-2">
@@ -254,20 +252,20 @@ function Hero() {
 function AgentDot({ status }: { status: "active" | "training" | "draft" }) {
   if (status === "active")
     return (
-      <span className="inline-flex items-center gap-1 text-[10px] text-success">
-        <span className="h-1.5 w-1.5 rounded-full bg-success animate-pulse-slow" />
+      <span className="inline-flex items-center gap-1 text-xs text-success">
+        <span className="h-1.5 w-1.5 rounded-full bg-success" />
         Active
       </span>
     );
   if (status === "training")
     return (
-      <span className="inline-flex items-center gap-1 text-[10px] text-warning">
-        <span className="h-1.5 w-1.5 rounded-full bg-warning animate-pulse-slow" />
+      <span className="inline-flex items-center gap-1 text-xs text-warning">
+        <span className="h-1.5 w-1.5 rounded-full bg-warning" />
         Training
       </span>
     );
   return (
-    <span className="inline-flex items-center gap-1 text-[10px] text-muted-foreground">
+    <span className="inline-flex items-center gap-1 text-xs text-muted-foreground">
       <span className="h-1.5 w-1.5 rounded-full bg-muted-foreground/40" />
       Paused
     </span>
@@ -297,7 +295,7 @@ function QuickAction({
       <span
         className={
           highlight
-            ? "flex h-8 w-8 items-center justify-center rounded-md bg-brand text-white"
+            ? "flex h-8 w-8 items-center justify-center rounded-md bg-brand-600 text-white"
             : "flex h-8 w-8 items-center justify-center rounded-md bg-secondary text-foreground"
         }
       >

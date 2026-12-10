@@ -12,7 +12,7 @@ function Kpi({ label, value, hint, icon, testId }: { label: string; value: strin
   return (
     <Card className="p-5">
       <div className="flex items-center justify-between text-muted-foreground">
-        <p className="text-xs font-medium uppercase tracking-wide">{label}</p>
+        <p className="text-xs font-medium">{label}</p>
         {icon}
       </div>
       <p className="mt-2 text-3xl font-semibold tracking-tight" data-testid={testId}>

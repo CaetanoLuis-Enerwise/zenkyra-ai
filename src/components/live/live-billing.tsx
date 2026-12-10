@@ -21,7 +21,7 @@ export function LiveBilling() {
         meta={<span>Workspace: {tenant?.name ?? DASH}</span>}
       />
       <Card className="p-6">
-        <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Current plan</p>
+        <p className="text-xs font-semibold text-muted-foreground">Current plan</p>
         {current.error ? (
           <p className="mt-2 text-sm text-destructive">Could not load your plan from the API.</p>
         ) : (

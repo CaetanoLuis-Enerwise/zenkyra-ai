@@ -63,7 +63,7 @@ function MockSettingsPage() {
               </Field>
               <Field label="Default region">
                 <select className="h-9 w-full rounded-md border border-input bg-background px-3 text-sm">
-                  <option>EU (preference — confirmed in writing before any upload)</option>
+                  <option>EU (preference, confirmed in writing before any upload)</option>
                   <option>Other (to discuss)</option>
                 </select>
               </Field>
@@ -127,7 +127,7 @@ function MockSettingsPage() {
                 </Field>
               </div>
               <div className="rounded-xl border border-border bg-secondary/40 p-4">
-                <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                <p className="text-xs font-semibold text-muted-foreground">
                   Preview
                 </p>
                 <div className="mt-3 rounded-lg border border-border bg-background p-4">
@@ -211,7 +211,7 @@ function MockSettingsPage() {
               <Button
                 onClick={() =>
                   toast.success("New API key generated", {
-                    description: "Make sure to copy it now — it will only be shown once.",
+                    description: "Make sure to copy it now, it will only be shown once.",
                   })
                 }
               >

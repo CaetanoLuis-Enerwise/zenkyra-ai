@@ -18,7 +18,7 @@ const personas = [
     role: "For the CFO",
     title: "Workers you can underwrite.",
     bullets: [
-      "Fixed monthly price — no per-token surprises",
+      "Fixed monthly price, no per-token surprises",
       "14-day paid technical pilot, €149, invoice",
       "Success criteria agreed with you before the pilot",
     ],
@@ -29,7 +29,7 @@ const personas = [
     role: "For the CHRO",
     title: "Scale operations, not headcount.",
     bullets: [
-      "Hire agents per role — Sales, Support, Ops, Finance",
+      "Hire agents per role, Sales, Support, Ops, Finance",
       "Every employee gets a senior teammate on demand",
       "Performance reviews drafted on grounded data",
     ],
@@ -40,7 +40,7 @@ const personas = [
     role: "For the COO",
     title: "A workforce that doesn't sleep.",
     bullets: [
-      "Triage, summarise, route — 24/7, in your tone",
+      "Triage, summarise, route, 24/7, in your tone",
       "SOPs, runbooks and vendors, instantly executable",
       "Answers grounded in your own documents",
     ],
@@ -75,7 +75,7 @@ export function BuyingCommittee() {
                   <p.icon className="h-5 w-5" />
                 </span>
                 <div>
-                  <p className="text-xs font-medium uppercase tracking-[0.08em] text-muted-foreground">
+                  <p className="text-xs font-medium text-muted-foreground">
                     {p.role}
                   </p>
                   <h3 className="text-lg font-semibold tracking-tight">{p.title}</h3>

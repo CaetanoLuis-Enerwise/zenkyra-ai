@@ -57,9 +57,9 @@ export function Topbar() {
         className="group flex w-full max-w-md items-center gap-2 rounded-lg border border-border bg-secondary/50 px-3 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-secondary"
       >
         <Search className="h-4 w-4" />
-        <span className="hidden sm:inline">Search anything…</span>
+        <span className="hidden sm:inline">Search</span>
         <span className="sm:hidden">Search</span>
-        <kbd className="ml-auto hidden items-center gap-1 rounded-md border border-border bg-background px-1.5 py-0.5 text-[10px] font-medium text-muted-foreground sm:inline-flex">
+        <kbd className="ml-auto hidden items-center gap-1 rounded-md border border-border bg-background px-1.5 py-0.5 text-xs font-medium text-muted-foreground sm:inline-flex">
           ⌘K
         </kbd>
       </button>
@@ -81,7 +81,7 @@ export function Topbar() {
           <DropdownMenuContent align="end" className="w-80">
             <DropdownMenuLabel className="flex items-center justify-between">
               <span>Notifications</span>
-              <Badge variant="default" className="text-[10px]">
+              <Badge variant="default" className="text-xs">
                 {notifications.filter((n) => n.unread).length} new
               </Badge>
             </DropdownMenuLabel>
@@ -90,7 +90,7 @@ export function Topbar() {
               <DropdownMenuItem key={n.id} className="flex-col items-start gap-0.5">
                 <div className="flex w-full items-center justify-between">
                   <p className="text-sm font-medium">{n.title}</p>
-                  <span className="text-[10px] text-muted-foreground">{n.time}</span>
+                  <span className="text-xs text-muted-foreground">{n.time}</span>
                 </div>
                 <p className="text-xs text-muted-foreground">{n.description}</p>
               </DropdownMenuItem>
@@ -138,7 +138,6 @@ function TrustStrip() {
         <TooltipTrigger asChild>
           <span className="flex items-center gap-1.5 px-1.5">
             <span className="relative flex h-1.5 w-1.5">
-              <span className="absolute inset-0 animate-ping rounded-full bg-success/60" />
               <span className="relative h-1.5 w-1.5 rounded-full bg-success" />
             </span>
             <span className="font-medium">{LIVE_MODE ? "Live" : "Demo"}</span>

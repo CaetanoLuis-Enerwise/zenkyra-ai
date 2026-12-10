@@ -17,7 +17,7 @@ const ACCEPT = ".pdf,.txt,.md,.csv";
 function statusBadge(d: DocumentOut) {
   const v = d.status === "ready" ? "success" : d.status === "failed" ? "destructive" : "muted";
   return (
-    <Badge variant={v} className="text-[10px]">
+    <Badge variant={v} className="text-xs">
       {d.status}
     </Badge>
   );
@@ -195,7 +195,7 @@ function Chat() {
         ) : (
           messages.map((m, i) => (
             <div key={i} className={m.role === "user" ? "ml-8 rounded-lg bg-brand/10 p-3 text-sm" : "mr-8 rounded-lg border border-border p-3 text-sm"}>
-              <p className="mb-1 text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">{m.role === "user" ? "You" : "Zenkyra"}</p>
+              <p className="mb-1 text-xs font-semibold text-muted-foreground">{m.role === "user" ? "You" : "Zenkyra"}</p>
               <p className="whitespace-pre-wrap">{m.content}</p>
             </div>
           ))

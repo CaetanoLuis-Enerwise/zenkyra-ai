@@ -25,7 +25,7 @@ const plans = [
     description: "The same product as Starter, on a larger agreement.",
     features: [
       "Same workspace capabilities as Starter",
-      "Task and LLM-call counts — not a claimed ROI",
+      "Task and LLM-call counts, not a claimed ROI",
       "Invoiced monthly, VAT extra",
       "Priority support",
     ],
@@ -56,7 +56,7 @@ export function PricingTeaser() {
             Transparent pricing. Paid technical pilot.
           </h2>
           <p className="marketing-sub">
-            No claimed ROI. Model labour arbitrage on the Executive Demo — we do not publish a customer return.
+            No claimed ROI. Model labour arbitrage on the Executive Demo, we do not publish a customer return.
           </p>
         </div>
 

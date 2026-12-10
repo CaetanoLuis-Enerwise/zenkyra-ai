@@ -57,7 +57,7 @@ export function KnowledgeTable({ files }: Props) {
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-[220px_1fr]">
       <aside className="space-y-3">
         <Card className="p-3">
-          <p className="px-2 pb-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+          <p className="px-2 pb-2 text-xs font-semibold text-muted-foreground">
             Categories
           </p>
           <ul className="space-y-0.5">
@@ -80,7 +80,7 @@ export function KnowledgeTable({ files }: Props) {
         </Card>
 
         <Card className="p-3">
-          <p className="px-2 pb-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+          <p className="px-2 pb-2 text-xs font-semibold text-muted-foreground">
             Storage
           </p>
           <div className="px-2 pb-2 text-sm">
@@ -93,7 +93,7 @@ export function KnowledgeTable({ files }: Props) {
         </Card>
 
         <Card className="p-3">
-          <p className="px-2 pb-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+          <p className="px-2 pb-2 text-xs font-semibold text-muted-foreground">
             Embedding model
           </p>
           <div className="px-2 pb-2 text-sm">
@@ -130,7 +130,7 @@ export function KnowledgeTable({ files }: Props) {
 
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
-              <thead className="bg-secondary/40 text-xs uppercase tracking-wide text-muted-foreground">
+              <thead className="bg-secondary/40 text-xs text-muted-foreground">
                 <tr>
                   <th className="px-4 py-2.5 text-left font-medium">Document</th>
                   <th className="px-4 py-2.5 text-left font-medium">Category</th>

@@ -27,7 +27,7 @@ const plans: {
     description: "The same product as Starter, on a larger agreement.",
     features: [
       "Same product as Starter",
-      "Task and LLM-call counts — not a claimed ROI",
+      "Task and LLM-call counts, not a claimed ROI",
       "Priority support",
     ],
     highlight: true,

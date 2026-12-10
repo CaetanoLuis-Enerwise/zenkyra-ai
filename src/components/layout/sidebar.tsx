@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Sparkles, Globe2, ShieldCheck } from "lucide-react";
+import { Building2, Globe2, ShieldCheck } from "lucide-react";
 import { mainNav, secondaryNav } from "@/lib/nav";
 import { Logo } from "@/components/brand/logo";
 import { Badge } from "@/components/ui/badge";
@@ -33,13 +33,13 @@ export function Sidebar() {
           </Avatar>
           <div className="min-w-0 flex-1">
             <p className="truncate text-sm font-medium">Demo workspace</p>
-            <p className="truncate text-[11px] text-muted-foreground">
+            <p className="truncate text-xs text-muted-foreground">
               Sample layout · not a customer
             </p>
           </div>
         </div>
 
-        <div className="mt-2 flex items-center gap-1.5 px-1 text-[11px] text-muted-foreground">
+        <div className="mt-2 flex items-center gap-1.5 px-1 text-xs text-muted-foreground">
           <span className="inline-flex items-center gap-1">
             <Globe2 className="h-3 w-3" />
             Demo data
@@ -79,7 +79,7 @@ export function Sidebar() {
                   />
                   <span className="flex-1 truncate">{item.label}</span>
                   {item.badge && !LIVE_MODE && (
-                    <Badge variant="default" className="h-5 px-1.5 text-[10px]">
+                    <Badge variant="default" className="h-5 px-1.5 text-xs">
                       {item.badge}
                     </Badge>
                   )}
@@ -117,8 +117,8 @@ export function Sidebar() {
 
       <div className="m-3 rounded-xl border border-border bg-gradient-to-br from-brand/10 via-brand/5 to-transparent p-4">
         <div className="flex items-center gap-2">
-          <span className="flex h-7 w-7 items-center justify-center rounded-md bg-brand text-white">
-            <Sparkles className="h-4 w-4" />
+          <span className="flex h-7 w-7 items-center justify-center rounded-md bg-brand-600 text-white">
+            <Building2 className="h-4 w-4" />
           </span>
           <p className="text-sm font-semibold">Upgrade to Enterprise</p>
         </div>
@@ -143,7 +143,7 @@ function SectionLabel({
   return (
     <p
       className={cn(
-        "px-2.5 pb-2 pt-1 text-[10px] font-semibold uppercase tracking-[0.08em] text-muted-foreground/80",
+        "px-2.5 pb-2 pt-1 text-xs font-semibold text-muted-foreground/80",
         className
       )}
     >

@@ -117,7 +117,7 @@ CommandSeparator.displayName = CommandPrimitive.Separator.displayName;
 const CommandShortcut = ({ className, ...props }: React.HTMLAttributes<HTMLSpanElement>) => (
   <span
     className={cn(
-      "ml-auto text-xs tracking-widest text-muted-foreground",
+      "ml-auto text-xs text-muted-foreground",
       className
     )}
     {...props}

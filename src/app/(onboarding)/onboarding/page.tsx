@@ -15,7 +15,7 @@ import {
   Lock,
   Mail,
   ShieldCheck,
-  Sparkles,
+  MessageSquare,
   UserPlus,
   Workflow,
   X,
@@ -57,7 +57,7 @@ const SOURCES = [
   { id: "drive", name: "Google Drive", desc: "Docs · Sheets · Slides", icon: <FileText className="h-5 w-5" /> },
   { id: "notion", name: "Notion", desc: "Wikis · Docs · Databases", icon: <FileText className="h-5 w-5" /> },
   { id: "sharepoint", name: "SharePoint", desc: "Microsoft 365 · OneDrive", icon: <FileSpreadsheet className="h-5 w-5" /> },
-  { id: "slack", name: "Slack", desc: "Channels · Threads", icon: <Sparkles className="h-5 w-5" /> },
+  { id: "slack", name: "Slack", desc: "Channels · Threads", icon: <MessageSquare className="h-5 w-5" /> },
   { id: "salesforce", name: "Salesforce", desc: "CRM · Knowledge", icon: <Database className="h-5 w-5" /> },
   { id: "zendesk", name: "Zendesk", desc: "Tickets · Help center", icon: <Workflow className="h-5 w-5" /> },
 ];
@@ -123,7 +123,7 @@ export default function OnboardingPage() {
 
       <Card className="mt-8 overflow-hidden">
         <div className="border-b border-border bg-card/60 px-6 py-5">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand">
+          <p className="text-xs font-semibold text-brand">
             Step {stepIdx + 1} of {STEPS.length}
           </p>
           <h1 className="mt-1 text-2xl font-semibold tracking-tight">{step.title}</h1>
@@ -240,7 +240,7 @@ function Stepper({
                   status === "done"
                     ? "bg-success text-white"
                     : status === "active"
-                      ? "bg-brand text-white"
+                      ? "bg-brand-600 text-white"
                       : "bg-secondary text-muted-foreground"
                 )}
               >
@@ -356,7 +356,7 @@ function WorkspaceStep({
       </div>
 
       <Card className="h-fit p-5">
-        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand">
+        <p className="text-xs font-semibold text-brand">
           What you’re getting
         </p>
         <h3 className="mt-2 text-lg font-semibold">A private Zenkyra tenant</h3>
@@ -368,10 +368,10 @@ function WorkspaceStep({
             Encryption confirmed in writing with the hosting provider
           </Bullet>
           <Bullet icon={<Globe2 className="h-4 w-4 text-brand" />}>
-            Region preference only — confirmed in writing
+            Region preference only, confirmed in writing
           </Bullet>
-          <Bullet icon={<Sparkles className="h-4 w-4 text-brand" />}>
-            Demo flow — nothing here is saved
+          <Bullet icon={<MessageSquare className="h-4 w-4 text-brand" />}>
+            Demo flow, nothing here is saved
           </Bullet>
         </ul>
       </Card>
@@ -399,7 +399,7 @@ function SourcesStep({
               type="button"
               onClick={() => onToggle(s.id)}
               className={cn(
-                "group relative flex items-start gap-3 overflow-hidden rounded-xl border p-4 text-left transition-all",
+                "group relative flex items-start gap-3 overflow-hidden rounded-xl border p-4 text-left transition-colors",
                 active
                   ? "border-brand/40 bg-brand/5 shadow-elev"
                   : "border-border bg-card hover:border-brand/30"
@@ -408,7 +408,7 @@ function SourcesStep({
               <span
                 className={cn(
                   "flex h-10 w-10 shrink-0 items-center justify-center rounded-lg",
-                  active ? "bg-brand text-white" : "bg-secondary text-foreground"
+                  active ? "bg-brand-600 text-white" : "bg-secondary text-foreground"
                 )}
               >
                 {s.icon}
@@ -421,7 +421,7 @@ function SourcesStep({
                 className={cn(
                   "flex h-5 w-5 items-center justify-center rounded-md border transition-colors",
                   active
-                    ? "border-brand bg-brand text-white"
+                    ? "border-brand bg-brand-600 text-white"
                     : "border-border text-transparent group-hover:border-brand/40"
                 )}
               >
@@ -497,7 +497,7 @@ function TeamStep({
 
         <div className="rounded-lg border border-border">
           <div className="flex items-center justify-between border-b border-border bg-card/40 px-3 py-2 text-xs">
-            <span className="font-semibold uppercase tracking-wide text-muted-foreground">
+            <span className="font-semibold text-muted-foreground">
               Pending invites
             </span>
             <Badge variant="secondary">{invites.length}</Badge>
@@ -511,7 +511,7 @@ function TeamStep({
                 <div className="flex items-center gap-2.5">
                   <Mail className="h-3.5 w-3.5 text-muted-foreground" />
                   <span className="font-medium">{email}</span>
-                  <Badge variant="muted" className="text-[10px]">User</Badge>
+                  <Badge variant="muted" className="text-xs">User</Badge>
                 </div>
                 <button
                   onClick={() => onRemove(email)}
@@ -524,7 +524,7 @@ function TeamStep({
             ))}
             {invites.length === 0 && (
               <li className="px-3 py-6 text-center text-xs text-muted-foreground">
-                No invites yet — you can always add teammates later from Team settings.
+                No invites yet, you can always add teammates later from Team settings.
               </li>
             )}
           </ul>
@@ -532,7 +532,7 @@ function TeamStep({
       </div>
 
       <Card className="h-fit p-5">
-        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand">
+        <p className="text-xs font-semibold text-brand">
           Pro tip
         </p>
         <h3 className="mt-2 text-base font-semibold">Start with one champion per team</h3>
@@ -587,11 +587,11 @@ function ReadyStep({
       </div>
 
       <Card className="h-fit p-5">
-        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand">
+        <p className="text-xs font-semibold text-brand">
           What to do next
         </p>
         <ul className="mt-3 space-y-3 text-sm">
-          <NextLink href="/agents" title="Activate your first agent" desc="Sales, Support, Ops, Finance — pick one." />
+          <NextLink href="/agents" title="Activate your first agent" desc="Sales, Support, Ops, Finance, pick one." />
           <NextLink href="/knowledge" title="Upload a document" desc="Knowledge Hub will train every agent." />
           <NextLink href="/workflows" title="Wire a workflow" desc="Lead → Sales Agent → Email → CRM." />
         </ul>

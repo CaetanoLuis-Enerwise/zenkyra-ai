@@ -30,13 +30,13 @@ export function RoiSnapshot() {
         <div className="mx-auto mb-10 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
           <Badge
             variant="secondary"
-            className="gap-1.5 border border-brand/20 bg-brand/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-brand"
+            className="gap-1.5 border border-brand/20 bg-brand/10 px-3 py-1 text-xs font-semibold text-brand"
           >
             <Zap className="h-3 w-3" />
             CFO-ready model · interactive teaser
           </Badge>
           <span className="text-xs text-muted-foreground">
-            Bring your actual headcount — we reconcile assumptions live on the Executive Demo.
+            Bring your actual headcount, we reconcile assumptions live on the Executive Demo.
           </span>
         </div>
 
@@ -47,23 +47,23 @@ export function RoiSnapshot() {
               Model enterprise ROI before Legal finishes redlining.
             </h2>
             <p className="mt-5 max-w-xl text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg">
-              Two sliders — an illustrative labour-arbitrage model, not a validated deployment statistic. Same math your CFO can run in diligence.
+              Two sliders, an illustrative labour-arbitrage model, not a validated deployment statistic. Same math your CFO can run in diligence.
             </p>
 
             <div className="mt-9 space-y-3 text-sm text-muted-foreground">
               <Row icon={<Calculator className="h-4 w-4 text-brand" />}>
-                Illustrative model — not sourced from customer deployments.
+                Illustrative model, not sourced from customer deployments.
               </Row>
               <Row icon={<Clock className="h-4 w-4 text-brand" />}>
                 Assumes 5 hours/week of automatable work per knowledge worker.
               </Row>
               <Row icon={<TrendingUp className="h-4 w-4 text-brand" />}>
-                Time reclaimed: ~62% — a modelling assumption, not a post-pilot audit result.
+                Time reclaimed: ~62%, a modelling assumption, not a post-pilot audit result.
               </Row>
             </div>
 
             <div className="mt-10 flex flex-wrap gap-3">
-              <Button size="lg" onClick={() => open("roi")} className="gap-2 shadow-md shadow-brand/15">
+              <Button size="lg" onClick={() => open("roi")} className="gap-2 shadow-md">
                 Lock your ROI session this week
                 <ArrowRight className="h-4 w-4" />
               </Button>
@@ -73,14 +73,13 @@ export function RoiSnapshot() {
             </div>
           </div>
 
-          <Card className="relative overflow-hidden border-brand/15 p-6 shadow-xl shadow-brand/10 ring-1 ring-brand/10 sm:p-9">
-            <div className="pointer-events-none absolute -right-24 -top-28 h-80 w-80 animate-pulse-slow rounded-full bg-brand/20 blur-3xl" />
+          <Card className="relative overflow-hidden border-brand/15 p-6 shadow-xl ring-1 ring-brand/10 sm:p-9">
             <div className="relative">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-brand">
+                <p className="text-xs font-semibold text-brand">
                   Live estimate
                 </p>
-                <span className="rounded-full bg-secondary px-2 py-0.5 text-[10px] font-medium text-muted-foreground">
+                <span className="rounded-full bg-secondary px-2 py-0.5 text-xs font-medium text-muted-foreground">
                   Conservative scenario
                 </span>
               </div>
@@ -123,8 +122,8 @@ export function RoiSnapshot() {
                 />
               </div>
 
-              <p className="mt-6 text-[11px] leading-relaxed text-muted-foreground">
-                Conservative baseline — illustrative only; not a validated deployment statistic.
+              <p className="mt-6 text-xs leading-relaxed text-muted-foreground">
+                Conservative baseline, illustrative only; not a validated deployment statistic.
                 Executive Demo walks the model. DPA before any customer PDF.
               </p>
             </div>
@@ -181,7 +180,7 @@ function Slider({
 function Mini({ label, value }: { label: string; value: string }) {
   return (
     <div>
-      <p className="text-xs uppercase tracking-[0.08em] text-muted-foreground">
+      <p className="text-xs text-muted-foreground">
         {label}
       </p>
       <p className="mt-1 text-lg font-semibold tracking-tight tabular-nums">

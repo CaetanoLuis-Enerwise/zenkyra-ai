@@ -54,7 +54,7 @@ function PremiumTooltip({
   return (
     <div className="rounded-lg border border-border bg-popover/95 px-3 py-2 text-xs shadow-elev backdrop-blur">
       {label !== undefined && (
-        <div className="mb-1.5 text-[10px] font-medium uppercase tracking-wide text-muted-foreground">
+        <div className="mb-1.5 text-xs font-medium text-muted-foreground">
           {label}
         </div>
       )}
