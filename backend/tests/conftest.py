@@ -9,29 +9,27 @@ builds is never connected (get_db is overridden).
 
 import os
 
-os.environ.setdefault("DATABASE_URL", "postgresql+asyncpg://test:test@localhost:5432/test")
-os.environ.setdefault("SECRET_KEY", "test-secret-key-test-secret-key-0123456789")
-os.environ.setdefault("GEMINI_API_KEY", "test-not-a-real-key")
-os.environ.pop("ZENKYRA_SERVICE_TOKEN", None)
-os.environ.pop("PUBLIC_SIGNUP_ENABLED", None)
+import pytest
+from fastapi import FastAPI
+from httpx import ASGITransport, AsyncClient
+from sqlalchemy.dialects.postgresql import JSONB
+from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
+from sqlalchemy.ext.compiler import compiles
 
-import pytest  # noqa: E402
-from fastapi import FastAPI  # noqa: E402
-from httpx import ASGITransport, AsyncClient  # noqa: E402
-from sqlalchemy.dialects.postgresql import JSONB  # noqa: E402
-from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine  # noqa: E402
-from sqlalchemy.ext.compiler import compiles  # noqa: E402
+import tests.bootstrap as test_bootstrap
+from app.api.v1 import admin, auth, billing, chat, documents, leads
+from app.core.config import get_settings
+from app.core.database import Base, get_db
+from app.models import Tenant
+
+assert test_bootstrap.READY
+assert Tenant.__tablename__ == "tenants"
 
 
 @compiles(JSONB, "sqlite")
-def _jsonb_sqlite(type_, compiler, **kw):  # pragma: no cover - DDL hook
+def _jsonb_sqlite(type_, compiler, **kw):
+    """Render Postgres JSONB as JSON when tests run on SQLite."""
     return "JSON"
-
-
-from app.api.v1 import admin, auth, billing, chat, documents, leads  # noqa: E402
-from app.core.config import get_settings  # noqa: E402
-from app.core.database import Base, get_db  # noqa: E402
-import app.models  # noqa: E402,F401
 
 SERVICE_TOKEN = "svc_" + "x" * 60
 

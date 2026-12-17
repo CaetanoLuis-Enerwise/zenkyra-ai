@@ -41,9 +41,17 @@ async def get_db() -> AsyncGenerator[AsyncSession, None]:
             raise
 
 
+def _register_models() -> None:
+    """Import ORM models so they attach to Base.metadata before create_all."""
+    from app import models as registered
+
+    if "tenants" not in registered.Base.metadata.tables:
+        raise RuntimeError("ORM models did not register on Base.metadata")
+
+
 async def init_db() -> None:
     """Create tables when DATABASE_BOOTSTRAP=true (development only)."""
-    import app.models  # noqa: F401 — register metadata
+    _register_models()
 
     async with engine.begin() as conn:
         await conn.run_sync(Base.metadata.create_all)

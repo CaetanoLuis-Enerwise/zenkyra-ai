@@ -1,5 +1,6 @@
 """DELETE /api/v1/documents/{id} must also erase the document's Qdrant points (GDPR)."""
 
+import logging
 import uuid
 from urllib.parse import parse_qs, urlparse
 
@@ -107,6 +108,31 @@ async def test_delete_removes_qdrant_points_by_document_id(client, service_token
     async with session_factory() as s:
         assert (await s.execute(select(Document))).scalars().all() == []
     assert list(storage.rglob("*notes.txt")) == []
+
+
+async def test_unlink_failure_still_deletes_row_and_logs(
+    client, service_token, storage, monkeypatch, session_factory, caplog
+):
+    h, _ = await _login(client, service_token, "unlink@example.com", "o-unlink")
+    doc = await _upload(client, h)
+    coll = qc.tenant_collection_name(await _tenant_id(client, h))
+    use_qdrant(monkeypatch, FakeQdrant(existing={coll}))
+
+    class _Path:
+        def __init__(self, *_a, **_k):
+            pass
+
+        def unlink(self, *_a, **_k):
+            raise OSError("read-only")
+
+    monkeypatch.setattr(documents_api, "Path", _Path)
+    with caplog.at_level(logging.WARNING, logger="app.api.v1.documents"):
+        r = await client.delete(f"/api/v1/documents/{doc['id']}", headers=h)
+    assert r.status_code == 204
+    assert "could not remove stored file" in caplog.text
+    assert "OSError" in caplog.text
+    async with session_factory() as s:
+        assert (await s.execute(select(Document))).scalars().all() == []
 
 
 async def test_delete_without_collection_skips_qdrant(client, service_token, storage, monkeypatch):
