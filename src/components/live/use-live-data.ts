@@ -11,30 +11,38 @@ export interface LiveData<T> {
 }
 
 /** Minimal fetch-on-mount hook for live-mode pages. */
-export function useLiveData<T>(load: () => Promise<T>, deps: React.DependencyList = []): LiveData<T> {
+export function useLiveData<T>(load: () => Promise<T>): LiveData<T> {
   const [data, setData] = React.useState<T | null>(null);
   const [error, setError] = React.useState<ApiError | Error | null>(null);
   const [loading, setLoading] = React.useState(true);
   const [tick, setTick] = React.useState(0);
+  // Callers pass inline loaders. A new function each render must not refetch.
+  const loadRef = React.useRef(load);
+  loadRef.current = load;
+  const reload = React.useCallback(() => setTick((t) => t + 1), []);
 
   React.useEffect(() => {
     let alive = true;
     setLoading(true);
-    load()
+    loadRef.current()
       .then((d) => {
         if (!alive) return;
         setData(d);
         setError(null);
       })
-      .catch((e) => alive && setError(e))
-      .finally(() => alive && setLoading(false));
+      .catch((e: unknown) => {
+        if (!alive) return;
+        setError(e instanceof Error ? e : new Error("Request failed"));
+      })
+      .finally(() => {
+        if (alive) setLoading(false);
+      });
     return () => {
       alive = false;
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [tick, ...deps]);
+  }, [tick]);
 
-  return { data, error, loading, reload: () => setTick((t) => t + 1) };
+  return { data, error, loading, reload };
 }
 
 export const DASH = "—";

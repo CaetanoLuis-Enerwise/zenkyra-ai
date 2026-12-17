@@ -1,11 +1,14 @@
 """Qdrant vector store helpers — collection per tenant."""
 
+import logging
 from typing import Optional
 
 from qdrant_client import AsyncQdrantClient
 from qdrant_client.http import models as qmodels
 
 from app.core.config import get_settings
+
+logger = logging.getLogger(__name__)
 
 _client: Optional[AsyncQdrantClient] = None
 
@@ -83,5 +86,7 @@ async def qdrant_health() -> bool:
         client = get_qdrant()
         await client.get_collections()
         return True
-    except Exception:
+    except Exception as exc:
+        # Connection errors can include the URL. Keep the type only.
+        logger.warning("qdrant health check failed: %s", type(exc).__name__)
         return False

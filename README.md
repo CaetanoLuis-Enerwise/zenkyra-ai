@@ -27,13 +27,17 @@ Then open [http://localhost:3000](http://localhost:3000).
 
 ## Scripts
 
-| Script          | Description                  |
-| --------------- | ---------------------------- |
-| `npm run dev`   | Start the local dev server   |
-| `npm run build` | Build for production         |
-| `npm run start` | Run the production server    |
-| `npm run lint`  | Lint the project             |
-| `npm test`      | Unit tests (vitest)          |
+| Script           | Description                                              |
+| ---------------- | -------------------------------------------------------- |
+| `npm run dev`    | Start the local dev server                               |
+| `npm run build`  | Build for production                                     |
+| `npm run start`  | Run the production server                                |
+| `npm run lint`   | Lint the project                                         |
+| `npm run typecheck` | Typecheck (`tsc --noEmit`)                            |
+| `npm test`       | Unit tests (vitest)                                      |
+| `npm run verify` | Suppressions, types, lint, tests, production build, smoke |
+
+`npm run verify` is the check CI runs. See `AGENTS.md`.
 
 ## Project structure
 

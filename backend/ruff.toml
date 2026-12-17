@@ -1,0 +1,9 @@
+target-version = "py312"
+line-length = 100
+src = ["app", "tests"]
+
+[lint]
+# Bare except, and a handler whose body is only `pass`, are the patterns
+# agents copy. Broad `except Exception` stays legal when it logs or re-raises;
+# tests/test_no_silent_handlers.py rejects the ones that do neither.
+select = ["E722", "S110"]
