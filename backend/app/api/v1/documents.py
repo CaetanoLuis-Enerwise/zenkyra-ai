@@ -97,8 +97,14 @@ async def delete_document(
         )
     try:
         Path(doc.storage_path).unlink(missing_ok=True)
-    except OSError:
-        pass
+    except OSError as exc:
+        # Vectors are already gone, so the row is still removed. The file may remain
+        # on disk; the log is what makes that visible.
+        logger.warning(
+            "could not remove stored file for document %s: %s",
+            doc.id,
+            type(exc).__name__,
+        )
     await db.execute(
         delete(Document).where(
             Document.id == document_id,

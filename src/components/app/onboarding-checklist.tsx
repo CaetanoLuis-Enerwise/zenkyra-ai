@@ -19,6 +19,11 @@ import { cn } from "@/lib/utils";
 
 const STORAGE_KEY = "zenkyra:onboarding";
 
+function warnStorage(action: "read" | "write", error: unknown) {
+  const name = error instanceof Error ? error.name : "Error";
+  console.warn(`onboarding checklist could not ${action} saved progress (${name})`);
+}
+
 interface Item {
   id: string;
   title: string;
@@ -76,8 +81,8 @@ export function OnboardingChecklist() {
       const parsed = JSON.parse(raw) as { done?: typeof done; dismissed?: boolean };
       if (parsed.done) setDone((prev) => ({ ...prev, ...parsed.done }));
       if (parsed.dismissed) setDismissed(true);
-    } catch {
-      /* ignore */
+    } catch (error) {
+      warnStorage("read", error);
     }
   }, []);
 
@@ -85,8 +90,8 @@ export function OnboardingChecklist() {
     if (!hydrated) return;
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify({ done, dismissed }));
-    } catch {
-      /* ignore */
+    } catch (error) {
+      warnStorage("write", error);
     }
   }, [done, dismissed, hydrated]);
 
